@@ -1,4 +1,6 @@
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = window.location.port === "5500"
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
 
 const loginForm = document.getElementById("loginForm");
 const loginSection = document.getElementById("loginSection");
@@ -111,10 +113,16 @@ async function verifyAdmin() {
 // ==========================================
 // LOAD ENVIRONMENTAL REPORTS
 // ==========================================
-
 async function loadReports() {
 
-    const response = await fetch(`${API_URL}/reports`);
+    const response = await fetch(
+        `${API_URL}/admin/reports`,
+        {
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        }
+    );
 
     if (!response.ok) {
         throw new Error("Unable to load reports");

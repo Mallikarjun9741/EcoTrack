@@ -2,8 +2,9 @@
 // BUILDFEST 2026
 // Developed by Mallikarjun Bagewadi
 
-const API_URL = "http://127.0.0.1:8000";
-
+const API_URL = window.location.port === "5500"
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
 const form = document.getElementById("reportForm");
 const locationBtn = document.getElementById("locationBtn");
 const locationInput = document.getElementById("location");
