@@ -1,0 +1,361 @@
+/* ==========================================
+   GLOBAL STYLING
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0fdf4;
+    color: #1f2937;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+main {
+    flex: 1;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    background: linear-gradient(135deg, #14532d, #15803d);
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+header p {
+    margin-bottom: 15px;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    border: 1px solid white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    display: inline-block;
+}
+
+header a:hover {
+    background: white;
+    color: #14532d;
+}
+
+/* ==========================================
+   LOGIN CONTAINER
+========================================== */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65vh;
+    padding: 30px 20px;
+}
+
+.login-card {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
+}
+
+.logo {
+    font-size: 55px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.login-card h2 {
+    color: #14532d;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   LOGIN FORM
+========================================== */
+
+form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 15px;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #16a34a;
+    box-shadow: 0 0 5px #86efac;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#loginButton {
+    width: 100%;
+    background: #15803d;
+    color: white;
+    padding: 14px;
+}
+
+#loginButton:hover {
+    background: #14532d;
+}
+
+#loginMessage {
+    margin-top: 15px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ADMIN DASHBOARD
+========================================== */
+
+#adminDashboard {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h2 {
+    color: #14532d;
+}
+
+#logoutButton {
+    background: #dc2626;
+    color: white;
+    padding: 10px 20px;
+}
+
+#logoutButton:hover {
+    background: #991b1b;
+}
+
+#adminWelcome {
+    margin-bottom: 20px;
+    color: #475569;
+}
+
+/* ==========================================
+   DASHBOARD STATISTICS
+========================================== */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0 40px;
+}
+
+.stat-card {
+    background: white;
+    padding: 25px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card:nth-child(1) {
+    border-top: 5px solid #2563eb;
+}
+
+.stat-card:nth-child(2) {
+    border-top: 5px solid #f59e0b;
+}
+
+.stat-card:nth-child(3) {
+    border-top: 5px solid #16a34a;
+}
+
+.stat-card h3 {
+    color: #475569;
+    margin-bottom: 15px;
+}
+
+.stat-card h2 {
+    font-size: 36px;
+    color: #14532d;
+}
+
+/* ==========================================
+   ENVIRONMENTAL REPORT CARDS
+========================================== */
+
+#adminReportList {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(min(300px, 100%), 1fr)
+    );
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.report-card {
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.report-card h3 {
+    color: #14532d;
+    margin-bottom: 15px;
+}
+
+.report-card p {
+    margin: 10px 0;
+    line-height: 1.5;
+}
+
+.report-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+/* ==========================================
+   REPORT STATUS
+========================================== */
+
+.status-pending {
+    display: inline-block;
+    background: #fef3c7;
+    color: #92400e;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.status-resolved {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+/* ==========================================
+   ADMIN ACTION BUTTONS
+========================================== */
+
+.resolve-btn {
+    background: #16a34a;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.resolve-btn:hover {
+    background: #15803d;
+}
+
+.reopen-btn {
+    background: #ea580c;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.reopen-btn:hover {
+    background: #c2410c;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 18px;
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 768px) {
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    #adminDashboard {
+        padding: 15px;
+    }
+}

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack | Admin Portal</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>🌿 EcoTrack</h1>
+        <p>Environmental Administration Portal</p>
+        <a href="index.html">Back to Home</a>
+    </header>
+
+    <main>
+
+        <section class="login-container" id="loginSection">
+
+            <div class="login-card">
+
+                <div class="logo">🛡️</div>
+
+                <h2>Administrator Login</h2>
+
+                <p>Authorized personnel only</p>
+
+                <form id="loginForm">
+
+                    <label for="username">Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter username"
+                        autocomplete="username"
+                        required
+                    >
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button type="submit" id="loginButton">
+                        Login as Administrator
+                    </button>
+
+                    <p id="loginMessage" role="status"></p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+        <section id="adminDashboard" hidden>
+
+            <div class="dashboard-header">
+
+                <h2>Admin Dashboard</h2>
+
+                <button id="logoutButton">Logout</button>
+
+            </div>
+
+            <p id="adminWelcome"></p>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Reports</h3>
+                    <h2 id="adminTotal">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Pending Reports</h3>
+                    <h2 id="adminPending">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Resolved Reports</h3>
+                    <h2 id="adminResolved">0</h2>
+                </div>
+
+            </div>
+
+            <h2>Manage Environmental Reports</h2>
+
+            <div id="adminReportList"></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>EcoTrack | Report. Resolve. Restore.</p>
+    </footer>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>

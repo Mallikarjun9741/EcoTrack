@@ -1,0 +1,521 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0fdf4;
+    color: #1f2937;
+}
+
+/* Navigation Bar */
+
+header {
+    background: #14532d;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #86efac;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(135deg, #14532d, #16a34a);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h2 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    background: white;
+    color: #14532d;
+    padding: 14px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #bbf7d0;
+    transform: translateY(-3px);
+}
+
+/* Dashboard */
+
+#dashboard {
+    padding: 50px 8%;
+}
+
+#dashboard h2,
+#report h2 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #14532d;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 15px #00000010;
+    border-top: 4px solid #16a34a;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card p {
+    font-size: 40px;
+    font-weight: bold;
+    color: #16a34a;
+    margin-top: 15px;
+}
+
+#pending {
+    color: #ea580c;
+}
+
+#resolved {
+    color: #16a34a;
+}
+
+/* Report Form */
+
+#report {
+    padding: 40px 8%;
+}
+
+form {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid #16a34a;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    width: 100%;
+    background: #16a34a;
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #14532d;
+}
+
+/* Footer */
+
+footer {
+    background: #14532d;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+}
+
+/* Mobile Responsive Design */
+
+@media (max-width: 600px) {
+    .hero h2 {
+        font-size: 28px;
+    }
+
+    header {
+        justify-content: center;
+    }
+
+    nav a {
+        margin: 8px;
+    }
+
+    form {
+        padding: 20px;
+    }
+}
+
+/* Report Tracking Section */
+
+#reports {
+    padding: 50px 8%;
+}
+
+#reports h2 {
+    text-align: center;
+    color: #14532d;
+    margin-bottom: 30px;
+}
+
+#reportList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border-left: 5px solid #16a34a;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.report-card h3 {
+    color: #14532d;
+    margin-bottom: 15px;
+}
+
+.report-card p {
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.status-pending {
+    color: #ea580c;
+    font-weight: bold;
+}
+
+.status-resolved {
+    color: #16a34a;
+    font-weight: bold;
+}
+
+.report-card button {
+    margin-top: 10px;
+}
+/* Environmental Report Image */
+
+.report-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+/* GPS Location Button */
+
+#locationBtn {
+    background: #2563eb;
+    margin-bottom: 15px;
+}
+
+#locationBtn:hover {
+    background: #1d4ed8;
+}
+
+#locationStatus {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.map-link {
+    display: block;
+    color: #2563eb;
+    font-weight: bold;
+    margin: 15px 0;
+    text-decoration: none;
+}
+
+.map-link:hover {
+    text-decoration: underline;
+}
+
+/* Improve Report Card Layout */
+
+#reportList {
+    align-items: start;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
+.report-card {
+    min-width: 0;
+}
+/* Environmental Analytics */
+
+#analytics {
+    padding: 50px 8%;
+}
+
+#analytics h2 {
+    text-align: center;
+    color: #14532d;
+    margin-bottom: 30px;
+}
+
+.chart-container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+}
+/* Automatic Priority Classification */
+
+.priority-label {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.priority-high {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.priority-medium {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.priority-low {
+    background: #dcfce7;
+    color: #166534;
+}
+/* Search and Filter Reports */
+
+.filter-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px #00000010;
+}
+
+.filter-container input,
+.filter-container select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+#clearFilters {
+    background: #166534;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    width: auto;
+}
+
+#clearFilters:hover {
+    background: #14532d;
+}
+
+#reportCount {
+    color: #64748b;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 600px) {
+    .filter-container {
+        flex-direction: column;
+    }
+
+    .filter-container input,
+    .filter-container select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+/* Interactive Environmental Pollution Map */
+
+#pollution-map {
+    padding: 50px 8%;
+    background: #f0fdf4;
+}
+
+#pollution-map h2 {
+    text-align: center;
+    color: #14532d;
+    margin-bottom: 15px;
+}
+
+#pollution-map p {
+    text-align: center;
+    color: #64748b;
+}
+
+#environmentMap {
+    width: 100%;
+    height: 450px;
+    border-radius: 15px;
+    border: 2px solid #bbf7d0;
+    box-shadow: 0 4px 15px #00000015;
+}
+
+.map-legend {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.map-legend span {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+#mapStatus {
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+
+    #environmentMap {
+        height: 350px;
+    }
+
+}
+/* Smart Location Search */
+
+.location-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+#searchLocationBtn,
+#locationBtn {
+    flex: 1;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#searchLocationBtn {
+    background: #2563eb;
+    color: white;
+}
+
+#searchLocationBtn:hover {
+    background: #1d4ed8;
+}
+
+#locationBtn {
+    background: #15803d;
+    color: white;
+}
+
+#locationBtn:hover {
+    background: #166534;
+}
+
+#searchLocationBtn:disabled,
+#locationBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+
+    .location-actions {
+        flex-direction: column;
+    }
+
+}
+/* Administrator Navigation Button */
+
+.admin-link {
+    background: #ffffff;
+    color: #14532d !important;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.admin-link:hover {
+    background: #dcfce7;
+    color: #166534 !important;
+    transform: translateY(-2px);
+}

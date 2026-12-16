@@ -1,0 +1,471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EcoTrack - Smart Environmental Reporting</title>
+
+    <!-- Leaflet Map CSS -->
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- EcoTrack CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         NAVIGATION BAR
+    ======================================= -->
+
+    <header>
+
+        <h1>🌱 EcoTrack</h1>
+
+        <nav>
+
+            <a href="#home">Home</a>
+
+            <a href="#dashboard">Dashboard</a>
+
+            <a href="#report">Report Issue</a>
+
+            <a href="#pollution-map">Pollution Map</a>
+
+            <a href="#reports">Track Reports</a>
+
+            <a href="#analytics">Analytics</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- ======================================
+         HERO SECTION
+    ======================================= -->
+
+    <section id="home" class="hero">
+
+        <h2>Small Actions. Cleaner Cities.</h2>
+
+        <p>
+            Report environmental issues and help build
+            a cleaner, greener community.
+        </p>
+
+        <a href="#report" class="btn">
+
+            Report an Issue
+
+        </a>
+
+    </section>
+
+
+    <!-- ======================================
+         ENVIRONMENTAL DASHBOARD
+    ======================================= -->
+
+    <section id="dashboard">
+
+        <h2>Environmental Dashboard</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Total Reports</h3>
+
+                <p id="total">0</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Pending Issues</h3>
+
+                <p id="pending">0</p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Resolved Issues</h3>
+
+                <p id="resolved">0</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         ENVIRONMENTAL REPORT FORM
+    ======================================= -->
+
+    <section id="report">
+
+        <h2>Report Environmental Issue</h2>
+
+        <form id="reportForm">
+
+            <!-- Citizen Name -->
+
+            <label for="name">Your Name</label>
+
+            <input type="text"
+                   id="name"
+                   placeholder="Enter your name"
+                   required>
+
+
+            <!-- Manual Location -->
+
+           <label for="location">Issue Location</label>
+
+<input type="text"
+       id="location"
+       placeholder="Enter city, area or street name"
+       required>
+
+<div class="location-actions">
+
+    <button type="button" id="searchLocationBtn">
+        🔍 Find Location
+    </button>
+
+    <button type="button" id="locationBtn">
+        📍 Detect My Location
+    </button>
+
+</div>
+<nav>
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#report">Report Issue</a>
+    <a href="#track">Track Reports</a>
+    <a href="#analytics">Analytics</a>
+    <a href="#map">Pollution Map</a>
+    <a href="admin.html" class="admin-link">
+        🛡️ Admin Login
+    </a>
+</nav>
+
+            <!-- Automatic GPS Location -->
+
+            <button type="button" id="locationBtn">
+
+                📍 Detect My Location
+
+            </button>
+
+            <p id="locationStatus"
+               aria-live="polite"></p>
+
+            <input type="hidden" id="latitude">
+
+            <input type="hidden" id="longitude">
+
+
+            <!-- OpenStreetMap Attribution -->
+
+            <small class="location-credit">
+
+                Location data:
+
+                <a href="https://www.openstreetmap.org/copyright"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    © OpenStreetMap contributors
+
+                </a>
+
+            </small>
+
+
+            <!-- Environmental Issue Category -->
+
+            <label for="category">Issue Category</label>
+
+            <select id="category" required>
+
+                <option value="">Select Issue Type</option>
+
+                <option>Garbage Accumulation</option>
+
+                <option>Water Pollution</option>
+
+                <option>Plastic Waste</option>
+
+                <option>Illegal Dumping</option>
+
+                <option>Air Pollution</option>
+
+                <option>Drainage Problem</option>
+
+                <option>Deforestation</option>
+
+                <option>Other</option>
+
+            </select>
+
+
+            <!-- Issue Description -->
+
+            <label for="description">
+
+                Issue Description
+
+            </label>
+
+            <textarea id="description"
+                      placeholder="Describe the environmental issue"
+                      required></textarea>
+
+
+            <!-- Photo Upload -->
+
+            <label for="photo">
+
+                Upload Photographic Evidence
+
+            </label>
+
+            <input type="file"
+                   id="photo"
+                   accept="image/*">
+
+            <p class="photo-note">
+
+                Maximum image size: 1 MB
+
+            </p>
+
+
+            <!-- Submit Report -->
+
+            <button type="submit">
+
+                Submit Report
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- ======================================
+         INTERACTIVE POLLUTION MAP
+    ======================================= -->
+
+    <section id="pollution-map">
+
+        <h2>Environmental Pollution Map</h2>
+
+        <p>
+
+            Explore reported environmental issues.
+
+        </p>
+
+
+        <!-- Map Priority Indicators -->
+
+        <div class="map-legend">
+
+            <span>🔴 High Priority</span>
+
+            <span>🟠 Medium Priority</span>
+
+            <span>🟢 Low Priority</span>
+
+        </div>
+
+
+        <!-- Interactive Map Container -->
+
+        <div id="environmentMap"></div>
+
+
+        <!-- Map Status Message -->
+
+        <p id="mapStatus"
+           aria-live="polite"></p>
+
+    </section>
+
+
+    <!-- ======================================
+         SUBMITTED ENVIRONMENTAL REPORTS
+    ======================================= -->
+
+    <section id="reports">
+
+        <h2>Submitted Environmental Reports</h2>
+
+
+        <!-- Search and Filter Controls -->
+
+        <div class="filter-container">
+
+
+            <!-- Search Input -->
+
+            <input type="search"
+                   id="searchInput"
+                   placeholder="Search by location or issue..."
+                   aria-label="Search reports">
+
+
+            <!-- Status Filter -->
+
+            <select id="statusFilter"
+                    aria-label="Filter by status">
+
+                <option value="All">All Statuses</option>
+
+                <option value="Pending">Pending</option>
+
+                <option value="Resolved">Resolved</option>
+
+            </select>
+
+
+            <!-- Priority Filter -->
+
+            <select id="priorityFilter"
+                    aria-label="Filter by priority">
+
+                <option value="All">All Priorities</option>
+
+                <option value="High">High Priority</option>
+
+                <option value="Medium">Medium Priority</option>
+
+                <option value="Low">Low Priority</option>
+
+            </select>
+
+
+            <!-- Category Filter -->
+
+            <select id="categoryFilter"
+                    aria-label="Filter by category">
+
+                <option value="All">All Categories</option>
+
+                <option>Garbage Accumulation</option>
+
+                <option>Water Pollution</option>
+
+                <option>Plastic Waste</option>
+
+                <option>Illegal Dumping</option>
+
+                <option>Air Pollution</option>
+
+                <option>Drainage Problem</option>
+
+                <option>Deforestation</option>
+
+                <option>Other</option>
+
+            </select>
+
+
+            <!-- Clear Filters Button -->
+
+            <button type="button" id="clearFilters">
+
+                Clear Filters
+
+            </button>
+
+        </div>
+
+
+        <!-- Matching Report Count -->
+
+        <p id="reportCount"
+           aria-live="polite"></p>
+
+
+        <!-- Dynamic Environmental Reports -->
+
+        <div id="reportList"></div>
+
+    </section>
+
+
+    <!-- ======================================
+         ENVIRONMENTAL ANALYTICS
+    ======================================= -->
+
+    <section id="analytics">
+
+        <h2>Environmental Analytics</h2>
+
+        <div class="chart-container">
+
+            <canvas id="categoryChart"></canvas>
+
+        </div>
+
+    </section>
+
+
+    <!-- ======================================
+         FOOTER
+    ======================================= -->
+
+    <footer>
+
+        <h3>🌱 EcoTrack</h3>
+
+        <p>Report. Resolve. Restore.</p>
+
+        <p>EcoTrack 2026 | BUILDFEST Hackathon</p>
+
+        <p>Developed by Mallikarjun Bagewadi</p>
+
+    </footer>
+
+
+    <!-- ======================================
+         JAVASCRIPT LIBRARIES
+    ======================================= -->
+
+
+    <!-- 1. Leaflet Map Library -->
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+
+    <!-- 2. Chart.js Library -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+
+    <!-- 3. EcoTrack Main JavaScript -->
+
+    <script src="js/script.js"></script>
+
+
+</body>
+
+</html>
